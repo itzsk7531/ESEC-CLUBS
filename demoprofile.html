@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Role</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: silver;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .selection-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 320px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .selection-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .radio-group {
+            margin-bottom: 30px;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="selection-container">
+        <h2>Select Your Role</h2>
+        
+        <!-- Radio buttons to choose Student or Staff -->
+        <div class="radio-group">
+            <label><input type="radio" name="role" value="student" onclick="selectRole('student')"> Student</label><br>
+            <label><input type="radio" name="role" value="staff" onclick="selectRole('staff')"> Staff</label><br>
+            <label><input type="radio" name="role" value="staff" onclick="selectRole('admin')"> admin</label>
+        </div>
+
+        <!-- Continue button to go to the respective login page -->
+        <button id="continue-btn" disabled onclick="redirectUser()">Continue</button>
+    </div>
+
+    <script>
+        let selectedRole = null;
+
+        // Function to enable the continue button once a role is selected
+        function selectRole(role) {
+            selectedRole = role;
+            document.getElementById('continue-btn').disabled = false;
+        }
+
+        // Function to redirect to the respective login page based on the role selected
+        function redirectUser() {
+            if (selectedRole === 'student') {
+                window.location.href = 'login.html'; // Redirect to Student login page
+            } else if (selectedRole === 'staff') {
+                window.location.href = 'stafflogin.html'; // Redirect to Staff login page
+            }
+            else if (selectedRole === 'admin') {
+                window.location.href = 'admin.html'; // Redirect to admin login page
+            }
+        }
+    </script>
+</body>
+</html>

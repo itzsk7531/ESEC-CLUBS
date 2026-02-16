@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESEC STUDENT CLUBS</title>
+    <link rel="icon" href="ESEC.jpeg" type="image">
+
+    <!--Font Awesome CDN-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <!-- style for html -->
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* NAVIGATION */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 15px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            width: 40px;
+            height: auto;
+            margin-right: 15px;
+        }
+
+        .esec-title {
+            color: black;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: space-evenly;
+            width: 60%;
+        }
+
+        .nav-links a {
+            color: black;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+            margin: 0 15px;
+        }
+
+        .nav-links a:hover {
+            color: red;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .navigation {
+                flex-direction: column;
+                padding: 10px 0;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .nav-links a {
+                font-size: 16px;
+                margin: 10px 0;
+            }
+
+            .esec-title {
+                font-size: 24px;
+                margin-top: 10px;
+            }
+        }
+
+        /* LOGO ZOOM IN WELCOME  */
+        .s1 {
+            margin: 0;
+            font-family: sans-serif;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .zoom-in-image {
+            transform: scale(0);
+            opacity: 1;
+            animation: zoomIn 2s forwards ease-in-out;
+        }
+
+        @keyframes zoomIn {
+            to {
+                transform: scale(0.6);
+                opacity: 1;
+            }
+        }
+
+        .s2 {
+            margin: 0;
+            padding: 0;
+            /* background-color: aqua; */
+            background-image: url("applyod.jpeg");
+            background-size: cover;
+            display: block;
+            font-family: sans-serif;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* From Uiverse.io by satyamchaudharydev */
+        .btn-16 {
+            border: none;
+            width: 140px;
+            height: 50px;
+            color: #fff;
+            z-index: 1;
+            display: flex;
+            background: #000;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .btn-16 p {
+            margin: 0 auto;
+            align-self: center;
+            font-size: 17px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .btn-16::after {
+            position: absolute;
+            content: "";
+            width: 100%;
+            z-index: -1;
+            height: 10%;
+            bottom: 0;
+            clip-path: polygon(0% 74%,
+                    4% 75%,
+                    8% 76%,
+                    11% 77%,
+                    15% 78%,
+                    20% 78%,
+                    25% 77%,
+                    32% 77%,
+                    37% 75%,
+                    40% 74%,
+                    43% 74%,
+                    46% 73%,
+                    52% 72%,
+                    57% 72%,
+                    65% 74%,
+                    66% 75%,
+                    71% 78%,
+                    75% 82%,
+                    81% 86%,
+                    83% 88%,
+                    88% 91%,
+                    90% 94%,
+                    94% 96%,
+                    98% 98%,
+                    100% 100%,
+                    82% 100%,
+                    0 100%);
+            background: #8792eb;
+            transition: 0.2s ease;
+        }
+
+        .btn-16::before {
+            position: absolute;
+            content: "";
+            /*   bottom: 80%; */
+            transform: rotate(180deg);
+            width: 100%;
+            height: 10%;
+            transition: 0.2s ease;
+            /*   bottom:; */
+            z-index: -1;
+            clip-path: polygon(0% 74%,
+                    4% 75%,
+                    8% 76%,
+                    11% 77%,
+                    15% 78%,
+                    20% 78%,
+                    25% 77%,
+                    32% 77%,
+                    37% 75%,
+                    40% 74%,
+                    43% 74%,
+                    46% 73%,
+                    52% 72%,
+                    57% 72%,
+                    65% 74%,
+                    66% 75%,
+                    71% 78%,
+                    75% 82%,
+                    81% 86%,
+                    83% 88%,
+                    88% 91%,
+                    90% 94%,
+                    94% 96%,
+                    98% 98%,
+                    100% 100%,
+                    82% 100%,
+                    0 100%);
+            background: #8792eb;
+        }
+
+        .btn-16:hover::after {
+            clip-path: polygon(0 30%,
+                    9% 34%,
+                    7% 39%,
+                    11% 43%,
+                    13% 33%,
+                    17% 30%,
+                    24% 34%,
+                    25% 35%,
+                    30% 31%,
+                    30% 38%,
+                    39% 33%,
+                    35% 43%,
+                    43% 45%,
+                    55% 46%,
+                    65% 74%,
+                    67% 66%,
+                    81% 57%,
+                    75% 82%,
+                    81% 86%,
+                    83% 88%,
+                    88% 91%,
+                    90% 94%,
+                    94% 96%,
+                    98% 98%,
+                    100% 100%,
+                    82% 100%,
+                    0 100%);
+            height: 80%;
+        }
+
+        .btn-16:hover::before {
+            clip-path: polygon(0 30%,
+                    9% 34%,
+                    7% 39%,
+                    11% 43%,
+                    13% 33%,
+                    17% 30%,
+                    24% 34%,
+                    25% 35%,
+                    30% 31%,
+                    30% 38%,
+                    39% 33%,
+                    35% 43%,
+                    43% 45%,
+                    55% 46%,
+                    65% 74%,
+                    67% 66%,
+                    81% 57%,
+                    75% 82%,
+                    81% 86%,
+                    83% 88%,
+                    88% 91%,
+                    90% 94%,
+                    94% 96%,
+                    98% 98%,
+                    100% 100%,
+                    82% 100%,
+                    0 100%);
+            height: 80%;
+        }
+
+
+
+
+
+
+
+        .s3 {
+            margin: 0;
+            padding: 0;
+            /* background-color: aqua; */
+            background: url("clubs1.jpeg") no-repeat;
+            background-size: cover;
+            display: block;
+            font-family: sans-serif;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* From Uiverse.io */
+        /*CLUBS PRE PROFILE */
+        .btn-17,
+        .btn-17 *,
+        .btn-17 :after,
+        .btn-17 :before,
+        .btn-17:after,
+        .btn-17:before {
+            border: 0 solid;
+            box-sizing: border-box;
+        }
+
+        .btn-17 {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-appearance: button;
+            background-color: #000;
+            background-image: none;
+            color: #fff;
+            cursor: pointer;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+                Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif,
+                Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+            font-size: 100%;
+            font-weight: 900;
+            line-height: 1.5;
+            margin: 0;
+            -webkit-mask-image: -webkit-radial-gradient(#000, #fff);
+            padding: 0;
+            text-transform: uppercase;
+        }
+
+        .btn-17:disabled {
+            cursor: default;
+        }
+
+        .btn-17:-moz-focusring {
+            outline: auto;
+        }
+
+        .btn-17 svg {
+            display: block;
+            vertical-align: middle;
+        }
+
+        .btn-17 [hidden] {
+            display: none;
+        }
+
+        .btn-17 {
+            border-radius: 99rem;
+            border-width: 2px;
+            padding: 0.8rem 3rem;
+            z-index: 0;
+        }
+
+        .btn-17,
+        .btn-17 .text-container {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .btn-17 .text-container {
+            display: block;
+            mix-blend-mode: difference;
+
+        }
+
+        .btn-17 .text {
+            display: block;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .btn-17:hover .text {
+            -webkit-animation: move-up-alternate 0.3s forwards;
+            animation: move-up-alternate 0.3s forwards;
+        }
+
+        @-webkit-keyframes move-up-alternate {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(80%);
+            }
+
+            51% {
+                transform: translateY(-80%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes move-up-alternate {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(80%);
+            }
+
+            51% {
+                transform: translateY(-80%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .btn-17:after,
+        .btn-17:before {
+            --skew: 0.2;
+            background: #fff;
+            content: "";
+            display: block;
+            height: 102%;
+            left: calc(-50% - 50% * var(--skew));
+            pointer-events: none;
+            position: absolute;
+            top: -104%;
+            transform: skew(calc(150deg * var(--skew))) translateY(var(--progress, 0));
+            transition: transform 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-17:after {
+            --progress: 0%;
+            left: calc(50% + 50% * var(--skew));
+            top: 102%;
+            z-index: -1;
+        }
+
+        .btn-17:hover:before {
+            --progress: 100%;
+        }
+
+        .btn-17:hover:after {
+            --progress: -102%;
+        }
+
+        /*events pre profile */
+
+
+        /* footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        a{
+            text-decoration:none;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navigation">
+        <div class="logo">
+            <img src="ESEC.jpeg" alt="Logo"> <!-- Logo image -->
+        </div>
+        <div class="nav-links">
+            <h1 class="esec-title">ESEC</h1>
+            <a href="dashboard.html">
+                <font color="red">HOME</font>
+            </a>
+            <a href="clubs.html">CLUBS</a>
+            <a href="od.html">OD</a>
+            <!-- <a href="contactus.html">CONTACT US</a>
+            <a href="about.html">ABOUT US</a> -->
+            <a href="index.html">LOGOUT</a>
+            <a href="profile.html"><img src="./art.jpeg" alt="" height="40px" width="40px"
+                    style="border-radius: 100%;"></a>
+
+        </div>
+    </nav>
+    <section class="s1" id="logozoom">
+        <div class="container1">
+
+            <img src="ESEC.jpeg" alt="ESEC Image" class="zoom-in-image">
+        </div>
+    </section>
+    <section class="s2">
+        <!-- From Uiverse.io by satyamchaudharydev -->
+        <button class="btn-16">
+            <p><a href="od.html">APPLY NOW</a></p>
+        </button>
+    </section>
+
+    <section class="s3">
+        <!-- From Uiverse.io by doniaskima -->
+        <button class="btn-17">
+            <span class="text-container">
+                <span class="text"><a href="clubs.html">JOIN NOW</a></span>
+                <!-- <img src="clubs1.jpeg" alt="clubs"> -->
+            </span>
+        </button>
+    </section>
+
+
+
+
+
+</body>
+<!--footer-->
+<footer>
+    <div class="footer-content">
+        <p> ESEC. All rights reserved.</p>
+        <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+        </ul>
+    </div>
+</footer>
+
+</html>

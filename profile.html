@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color:white;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .profile-container {
+            width: 450px;
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .profile-pictures {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .edit-text {
+            color: #3498db;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            text-align: left;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            background-color: #2c2c2c;
+            color: white;
+        }
+
+        /* Button styles */
+        button {
+            padding: 10px 15px;
+            background-color: #3498db;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        button:active {
+            background-color: #1f6f99;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <h2>Edit profile</h2>
+        <div class="profile-pictures">
+            <img src="art.jpeg" alt="Profile Picture" class="profile-img">
+            
+        </div>
+        <p class="edit-text">Edit picture </p>
+        
+        <form>
+            <label for="name">Name</label>
+            <input type="text" id="name"
+             >
+
+            <label for="username">Username</label>
+            <input type="text" id="username">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+
+            <label for="change-password">Change Password</label>
+            <input type="password" id="change-password" placeholder="Enter new password">
+            <button>Save Changes</button>
+        </form>
+    </div>
+</body>
+</html>

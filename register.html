@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up Form</title>
+  <style>
+    /* From Uiverse.io by bociKond */ 
+    .form {
+      --bg-light: #efefef;
+      --bg-dark: #707070;
+      --clr: #58bc82;
+      --clr-alpha: #9c9c9c60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 2rem;
+      border-radius: 10px;
+      /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); */
+      background-color:#e8e8e8 ;
+    }
+
+    .form .input-span {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form input[type="text"],
+    .form input[type="email"],
+    .form input[type="file"],
+    .form input[type="date"],
+    .form input[type="number"] {
+      border-radius: 0.5rem;
+      padding: 1rem 0.75rem;
+      width: 100%;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--clr-alpha);
+      outline: 2px solid var(--bg-dark);
+    }
+
+    .form input[type="text"]:focus,
+    .form input[type="email"]:focus,
+    .form input[type="password"]:focus,
+    .form input[type="date"]:focus,
+    .form input[type="number"]:focus {
+      outline: 2px solid var(--clr);
+    }
+
+    .label {
+      align-self: flex-start;
+      color: var(--clr);
+      font-weight: 600;
+    }
+
+    .form .submit {
+      padding: 1rem 0.75rem;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 3rem;
+      background-color: var(--bg-dark);
+      color: var(--bg-light);
+      border: none;
+      cursor: pointer;
+      transition: all 300ms;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form .submit:hover {
+      background-color: var(--clr);
+      color: var(--bg-dark);
+    }
+
+    .span {
+      text-decoration: none;
+      color: var(--bg-dark);
+    }
+
+    .span a {
+      color: var(--clr);
+    }
+  </style>
+</head>
+<body bgcolor="#e8e8e8">
+
+  <form class="form">
+    <h1>register</h1>
+    <span class="input-span">
+      <label for="username" class="label">Username</label>
+      <input type="text" name="username" id="username" />
+    </span>
+
+    <span class="input-span">
+      <label for="userid" class="label">User ID</label>
+      <input type="text" name="userid" id="userid" />
+    </span>
+
+    <span class="input-span">
+      <label for="department" class="label">Department</label>
+      <input type="text" name="department" id="department" />
+    </span>
+
+    <span class="input-span">
+      <label for="year" class="label">Year of Study</label>
+      <input type="number" name="year" id="year" />
+    </span>
+
+    <span class="input-span">
+      <label for="email" class="label">Email</label>
+      <input type="email" name="email" id="email" />
+    </span>
+
+    <span class="input-span">
+      <label for="dob" class="label">Date of Birth</label>
+      <input type="date" name="dob" id="dob" />
+    </span>
+
+    <span class="input-span">
+      <label for="photo">Choose a photo to upload:</label><br>
+      <input type="file" id="photo" name="photo" accept="image/*" required>
+    </span>
+
+    <input class="submit" type="submit" value="Sign Up" />
+    <span class="span">Already have an account? <a href="login.html">Log in</a></span>
+  </form>
+
+</body>
+</html>
